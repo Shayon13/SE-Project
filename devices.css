@@ -1,0 +1,163 @@
+/* ============================================
+   NEXHOME — DEVICES CSS
+   ============================================ */
+
+.devices-toolbar {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 16px; margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.filter-tabs {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.ftab {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 6px 16px;
+  color: var(--text-secondary);
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all var(--transition);
+}
+.ftab:hover { border-color: var(--border-lit); color: var(--text-primary); }
+.ftab.active {
+  background: rgba(61,224,255,0.1);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+.add-device-btn {
+  background: linear-gradient(135deg, rgba(61,224,255,0.2), rgba(61,224,255,0.08));
+  border: 1px solid var(--accent-blue);
+  border-radius: 30px;
+  padding: 7px 20px;
+  color: var(--accent-blue);
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all var(--transition);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.add-device-btn:hover {
+  background: rgba(61,224,255,0.25);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-1px);
+}
+
+/* ---- DEVICE GRID ---- */
+.devices-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.device-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.4s ease both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.device-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-color, var(--accent-blue)), transparent);
+  opacity: 0; transition: opacity var(--transition);
+}
+.device-card:hover { border-color: var(--border-lit); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.device-card:hover::before { opacity: 1; }
+.device-card.on::before { opacity: 1; }
+.device-card.on { border-color: rgba(57,255,154,0.2); }
+
+.device-card-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; margin-bottom: 16px;
+}
+.device-type-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.device-card.on .device-type-icon {
+  background: rgba(57,255,154,0.1);
+  border-color: rgba(57,255,154,0.3);
+  box-shadow: 0 0 16px rgba(57,255,154,0.15);
+}
+.device-name {
+  font-size: 14px; font-weight: 600;
+  color: var(--text-primary); margin-bottom: 3px;
+}
+.device-room {
+  font-size: 11px; color: var(--text-dim);
+}
+.device-power-info {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.power-badge {
+  font-size: 10px; color: var(--accent-orange);
+  background: rgba(255,140,66,0.1);
+  border: 1px solid rgba(255,140,66,0.2);
+  padding: 2px 8px; border-radius: 20px;
+  font-family: var(--font-display);
+}
+.device-status-text {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600; letter-spacing: 0.5px;
+}
+.device-card.on .device-status-text { color: var(--accent-green); }
+.device-card:not(.on) .device-status-text { color: var(--text-dim); }
+
+/* Slider for dimmable / fan speed */
+.device-slider-wrap {
+  margin-top: 10px;
+}
+.device-slider-label {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--text-dim); margin-bottom: 5px;
+}
+.device-slider {
+  -webkit-appearance: none;
+  width: 100%; height: 4px;
+  background: var(--bg-hover);
+  border-radius: 4px; outline: none;
+  cursor: pointer;
+}
+.device-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px rgba(61,224,255,0.5);
+  cursor: pointer;
+}
+.device-slider.green::-webkit-slider-thumb { background: var(--accent-green); box-shadow: 0 0 8px rgba(57,255,154,0.5); }
+.device-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; }
+
+.device-delete-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: none; border: none;
+  color: var(--text-dim); cursor: pointer;
+  font-size: 14px; transition: color var(--transition);
+  opacity: 0;
+}
+.device-card:hover .device-delete-btn { opacity: 1; }
+.device-delete-btn:hover { color: var(--accent-red); }
+
+@media (max-width: 600px) {
+  .devices-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .devices-grid { grid-template-columns: 1fr; }
+}

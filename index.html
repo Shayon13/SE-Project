@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Dashboard</title>
+  <link rel="stylesheet" href="../Style/main.css" />
+  <link rel="stylesheet" href="../Style/dashboard.css" />
+  <link rel="stylesheet" href="../Style/devices.css" />
+  <link rel="stylesheet" href="../Style/schedule.css" />
+  <link rel="stylesheet" href="../Style/security.css" />
+  <link rel="stylesheet" href="../Style/energy.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated BG -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- ════════════════════ SIDEBAR ════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 3L33 13V23L18 33L3 23V13L18 3Z" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="5" fill="currentColor"/>
+          <path d="M18 8V13M18 23V28M8 18H13M23 18H28" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span class="brand-name">NexHome</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="devices">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Devices</span>
+      </button>
+      <button class="nav-item" data-page="schedule">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Schedule</span>
+      </button>
+      <button class="nav-item" data-page="security">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5.25 3.75 10.15 9 11.25C17.25 23.15 21 18.25 21 13V7L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Security</span>
+        <span class="nav-badge" id="alertBadge">0</span>
+      </button>
+      <button class="nav-item" data-page="energy">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Energy</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="weather-widget">
+        <div class="weather-icon">🌤️</div>
+        <div>
+          <div class="weather-temp" id="sideTemp">28°C</div>
+          <div class="weather-loc">Dhaka, BD</div>
+        </div>
+      </div>
+      <!-- Clickable user info → opens profile panel -->
+      <div class="user-info" id="openProfile" title="Profile Settings">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div style="flex:1">
+          <div class="user-name"  id="userDisplayName">Admin</div>
+          <div class="user-status">● Online</div>
+        </div>
+        <button class="profile-icon-btn" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+      <button class="logout-btn" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════ MAIN CONTENT ════════════════════ -->
+  <main class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="clock" id="liveClock">00:00:00</div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle light/dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" width="16" height="16" style="display:none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+
+        <!-- Notification Bell -->
+        <button class="notif-btn" id="notifBtn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 106 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="pages">
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <h1><span id="timeGreeting">Good Morning</span>, <span id="greetName">Admin</span> 👋</h1>
+            <p class="page-sub" id="greetingMessage">Your home is running optimally. All systems normal.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div class="stat-info"><div class="stat-value" id="totalDevices">12</div><div class="stat-label">Total Devices</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <div class="stat-info"><div class="stat-value" id="activeDevices">7</div><div class="stat-label">Active Now</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stat-info"><div class="stat-value" id="totalPower">3.2 kW</div><div class="stat-label">Power Usage</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5.25 3.75 10.15 9 11.25C17.25 23.15 21 18.25 21 13V7L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div class="stat-info"><div class="stat-value" id="alertCount">0</div><div class="stat-label">Security Alerts</div></div>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card quick-controls">
+            <div class="card-head"><span>Quick Controls</span><span class="card-sub">Tap to toggle</span></div>
+            <div class="quick-grid" id="quickGrid"></div>
+          </div>
+          <div class="dash-card room-card">
+            <div class="card-head"><span>Room Overview</span></div>
+            <div class="rooms-list" id="roomsList"></div>
+          </div>
+          <div class="dash-card activity-card">
+            <div class="card-head"><span>Activity Log</span><button class="clear-btn" id="clearLog">Clear</button></div>
+            <div class="activity-feed" id="activityFeed"></div>
+          </div>
+          <div class="dash-card env-card">
+            <div class="card-head"><span>Environment</span></div>
+            <div class="env-gauges">
+              <div class="gauge-wrap">
+                <div class="gauge" id="tempGauge">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="url(#tempGrad)" stroke-width="10" stroke-dasharray="251" stroke-dashoffset="80" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                    <defs><linearGradient id="tempGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs>
+                  </svg>
+                  <div class="gauge-val"><span id="tempVal">28</span>°C</div>
+                </div>
+                <div class="gauge-label">Temperature</div>
+              </div>
+              <div class="gauge-wrap">
+                <div class="gauge" id="humGauge">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="url(#humGrad)" stroke-width="10" stroke-dasharray="251" stroke-dashoffset="100" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                    <defs><linearGradient id="humGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
+                  </svg>
+                  <div class="gauge-val"><span id="humVal">60</span>%</div>
+                </div>
+                <div class="gauge-label">Humidity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ DEVICES ═══ -->
+      <section class="page" id="page-devices">
+        <div class="page-header"><h1>Device Control</h1><p class="page-sub">Manage all smart devices in your home</p></div>
+        <div class="devices-toolbar">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="ftab active" data-filter="all">All</button>
+            <button class="ftab" data-filter="light">Lights</button>
+            <button class="ftab" data-filter="fan">Fans</button>
+            <button class="ftab" data-filter="ac">AC</button>
+            <button class="ftab" data-filter="appliance">Appliances</button>
+            <button class="ftab" data-filter="security">Security</button>
+          </div>
+          <button class="add-device-btn" id="addDeviceBtn">+ Add Device</button>
+        </div>
+        <div class="devices-grid" id="devicesGrid"></div>
+      </section>
+
+      <!-- ═══ SCHEDULE ═══ -->
+      <section class="page" id="page-schedule">
+        <div class="page-header"><h1>Automation Schedules</h1><p class="page-sub">Set automated routines based on time and patterns</p></div>
+        <div class="schedule-layout">
+          <div class="schedule-list-col">
+            <div class="card-head"><span>Active Schedules</span><button class="add-sched-btn" id="addSchedBtn">+ New</button></div>
+            <div id="scheduleList" class="schedule-list"></div>
+          </div>
+          <div class="schedule-form-col" id="scheduleFormCol">
+            <div class="card-head"><span>Create Schedule</span></div>
+            <form class="sched-form" id="schedForm">
+              <label>Schedule Name<input type="text" id="schedName" placeholder="e.g. Morning Routine"></label>
+              <label>Device<select id="schedDevice"></select></label>
+              <label>Action<select id="schedAction"><option value="on">Turn ON</option><option value="off">Turn OFF</option><option value="dim50">Dim 50%</option></select></label>
+              <label>Time<input type="time" id="schedTime" value="07:00"></label>
+              <label>Days
+                <div class="day-picker" id="dayPicker">
+                  <button type="button" class="day-btn active" data-day="Mon">M</button>
+                  <button type="button" class="day-btn active" data-day="Tue">T</button>
+                  <button type="button" class="day-btn active" data-day="Wed">W</button>
+                  <button type="button" class="day-btn active" data-day="Thu">T</button>
+                  <button type="button" class="day-btn active" data-day="Fri">F</button>
+                  <button type="button" class="day-btn" data-day="Sat">S</button>
+                  <button type="button" class="day-btn" data-day="Sun">S</button>
+                </div>
+              </label>
+              <button type="submit" class="save-sched-btn">Save Schedule</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SECURITY ═══ -->
+      <section class="page" id="page-security">
+        <div class="page-header"><h1>Security Center</h1><p class="page-sub">Monitor and protect your home 24/7</p></div>
+        <div class="security-layout">
+          <div class="sec-status-card" id="secStatusCard">
+            <div class="sec-mode-label">Security Mode</div>
+            <div class="sec-mode" id="secMode">ARMED</div>
+            <div class="sec-mode-btns">
+              <button class="sec-btn armed"    onclick="setSecMode('ARMED')">Armed</button>
+              <button class="sec-btn away"     onclick="setSecMode('AWAY')">Away</button>
+              <button class="sec-btn disarmed" onclick="setSecMode('DISARMED')">Disarmed</button>
+            </div>
+          </div>
+          <div class="cam-grid">
+            <div class="cam-card"><div class="cam-feed"><div class="cam-scan"></div><div class="cam-label">Front Door</div><div class="cam-live">● LIVE</div></div></div>
+            <div class="cam-card"><div class="cam-feed"><div class="cam-scan"></div><div class="cam-label">Garage</div><div class="cam-live">● LIVE</div></div></div>
+            <div class="cam-card"><div class="cam-feed"><div class="cam-scan"></div><div class="cam-label">Backyard</div><div class="cam-live">● LIVE</div></div></div>
+            <div class="cam-card"><div class="cam-feed"><div class="cam-scan"></div><div class="cam-label">Drawing Room</div><div class="cam-live">● LIVE</div></div></div>
+          </div>
+          <div class="alerts-panel">
+            <div class="card-head"><span>Alert History</span><button class="clear-btn" id="clearAlerts">Clear</button></div>
+            <div class="alerts-list" id="alertsList"></div>
+            <button class="simulate-btn" id="simulateAlert">⚡ Simulate Alert</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ENERGY ═══ -->
+      <section class="page" id="page-energy">
+        <div class="page-header"><h1>Energy Analytics</h1><p class="page-sub">Monitor and optimize your power consumption</p></div>
+        <div class="energy-stats">
+          <div class="e-stat-card"><div class="e-stat-icon">⚡</div><div class="e-stat-val" id="todayUsage">12.4 kWh</div><div class="e-stat-label">Today's Usage</div></div>
+          <div class="e-stat-card"><div class="e-stat-icon">💰</div><div class="e-stat-val" id="monthlyCost">৳ 420</div><div class="e-stat-label">Estimated Bill</div></div>
+          <div class="e-stat-card"><div class="e-stat-icon">📉</div><div class="e-stat-val">-8%</div><div class="e-stat-label">vs Last Month</div></div>
+          <div class="e-stat-card"><div class="e-stat-icon">🌿</div><div class="e-stat-val">3.2 kg</div><div class="e-stat-label">CO₂ Saved</div></div>
+        </div>
+        <div class="energy-charts">
+          <div class="chart-card"><div class="card-head"><span>Hourly Consumption (kWh)</span></div><canvas id="hourlyChart" height="200"></canvas></div>
+          <div class="chart-card"><div class="card-head"><span>Device Breakdown</span></div><div class="device-breakdown" id="deviceBreakdown"></div></div>
+        </div>
+        <div class="weekly-chart-card"><div class="card-head"><span>Weekly Usage Trend</span></div><canvas id="weeklyChart" height="160"></canvas></div>
+      </section>
+
+    </div><!-- end .pages -->
+  </main>
+
+  <!-- ════ ADD DEVICE MODAL ════ -->
+  <div class="modal-overlay" id="addDeviceModal">
+    <div class="modal">
+      <div class="modal-head">Add New Device <button class="modal-close" id="closeModal">✕</button></div>
+      <form id="addDeviceForm">
+        <label>Device Name<input type="text" id="newDeviceName" placeholder="e.g. Kitchen Light" required></label>
+        <label>Type<select id="newDeviceType">
+          <option value="light">💡 Light</option>
+          <option value="fan">🌀 Fan</option>
+          <option value="ac">❄️ AC</option>
+          <option value="appliance">🔌 Appliance</option>
+          <option value="security">🔐 Security / Camera</option>
+        </select></label>
+        <label>Room<select id="newDeviceRoom">
+          <option>Living Room</option><option>Bedroom</option><option>Kitchen</option>
+          <option>Bathroom</option><option>Garage</option><option>Garden</option>
+        </select></label>
+        <label>Power (W)<input type="number" id="newDevicePower" placeholder="60" min="1" max="5000"></label>
+        <button type="submit" class="save-sched-btn">Add Device</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ════ PROFILE PANEL ════ -->
+  <div class="profile-overlay" id="profileOverlay">
+    <div class="profile-panel" id="profilePanel">
+      <div class="profile-panel-head">
+        <span class="profile-panel-title">Profile Settings</span>
+        <button class="modal-close" id="closeProfile">✕</button>
+      </div>
+
+      <!-- Avatar & name display -->
+      <div class="profile-avatar-section">
+        <div class="profile-big-avatar" id="profileBigAvatar">A</div>
+        <div>
+          <div class="profile-user-name" id="profileUserName">Admin</div>
+          <div class="profile-user-email" id="profileUserEmail">admin@nexhome.local</div>
+        </div>
+      </div>
+
+      <div class="profile-success" id="profileSuccess"></div>
+      <div class="profile-error"   id="profileError"></div>
+
+      <!-- Edit profile -->
+      <div class="profile-section">
+        <div class="profile-section-title">Account Info</div>
+        <label class="profile-label">Display Name
+          <input class="form-input" type="text" id="editDisplayName" placeholder="Your name">
+        </label>
+        <label class="profile-label">Email
+          <input class="form-input" type="email" id="editEmail" placeholder="your@email.com">
+        </label>
+        <button class="profile-save-btn" id="saveProfileBtn">Save Changes</button>
+      </div>
+
+      <!-- Change password -->
+      <div class="profile-section">
+        <div class="profile-section-title">Change Password</div>
+        <label class="profile-label">Current Password
+          <input class="form-input" type="password" id="currentPassword" placeholder="Current password">
+        </label>
+        <label class="profile-label">New Password
+          <input class="form-input" type="password" id="newPassword" placeholder="New password (min 6 chars)">
+        </label>
+        <button class="profile-save-btn" id="savePasswordBtn">Update Password</button>
+      </div>
+
+      <!-- Theme toggle -->
+      <div class="profile-section">
+        <div class="profile-section-title">Appearance</div>
+        <div class="theme-row">
+          <div>
+            <div style="font-size:13px;font-weight:500;">Interface Theme</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">Switch between dark and light mode</div>
+          </div>
+          <div class="theme-pill" id="themePill" onclick="toggleTheme()">
+            <span class="theme-pill-dark">🌙 Dark</span>
+            <span class="theme-pill-light">☀️ Light</span>
+            <div class="theme-pill-thumb"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="../Static/data.js"></script>
+  <script src="../Static/utils.js"></script>
+  <script src="../Static/devices.js"></script>
+  <script src="../Static/schedule.js"></script>
+  <script src="../Static/security.js"></script>
+  <script src="../Static/energy.js"></script>
+  <script src="../Static/dashboard.js"></script>
+  <script src="../Static/app.js"></script>
+  <script src="../Static/api.js"></script>
+</body>
+</html>

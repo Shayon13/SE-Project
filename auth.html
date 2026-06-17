@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ── RESET & ROOT ────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg-deep:    #060b14;
+  --bg-panel:   #0c1220;
+  --bg-card:    #101826;
+  --bg-hover:   #151f2e;
+  --border:     rgba(99,200,255,0.08);
+  --border-lit: rgba(99,200,255,0.22);
+  --accent-blue:   #3de0ff;
+  --accent-green:  #39ff9a;
+  --accent-orange: #ff8c42;
+  --accent-red:    #ff4d6d;
+  --accent-purple: #b66dff;
+  --text-primary:   #e8f4ff;
+  --text-secondary: #7a9cb8;
+  --text-dim:       #3d5068;
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'DM Sans', sans-serif;
+  --radius: 12px; --radius-lg: 20px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  --glow-blue:  0 0 30px rgba(61,224,255,0.25);
+  --glow-green: 0 0 30px rgba(57,255,154,0.25);
+}
+html { height: 100%; }
+body {
+  background: var(--bg-deep); color: var(--text-primary);
+  font-family: var(--font-body); font-size: 14px;
+  line-height: 1.6; min-height: 100vh; overflow: hidden;
+  display: flex;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ── ANIMATED BG ─────────────────────────────── */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(61,224,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,224,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridDrift 20s linear infinite;
+}
+@keyframes gridDrift { to { background-position: 40px 40px; } }
+
+/* Floating orbs */
+.orb {
+  position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  animation: float 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 500px; height: 500px; top: -150px; left: -100px;
+  background: radial-gradient(ellipse, rgba(61,224,255,0.07) 0%, transparent 70%);
+  animation-delay: 0s;
+}
+.orb-2 {
+  width: 400px; height: 400px; bottom: -100px; right: -50px;
+  background: radial-gradient(ellipse, rgba(182,109,255,0.07) 0%, transparent 70%);
+  animation-delay: -4s;
+}
+.orb-3 {
+  width: 300px; height: 300px; top: 40%; right: 30%;
+  background: radial-gradient(ellipse, rgba(57,255,154,0.05) 0%, transparent 70%);
+  animation-delay: -2s;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-20px) scale(1.05); }
+}
+
+/* ── LAYOUT ──────────────────────────────────── */
+.auth-wrap {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  width: 100%; min-height: 100vh;
+}
+
+/* ── LEFT PANEL ──────────────────────────────── */
+.auth-left {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 60px 48px;
+  background: linear-gradient(135deg, rgba(10,18,34,0.9), rgba(6,11,20,0.7));
+  border-right: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.auth-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(61,224,255,0.06) 0%, transparent 60%);
+}
+
+.brand-wrap {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 48px;
+}
+.brand-hex {
+  width: 56px; height: 56px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-hex svg {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 12px rgba(61,224,255,0.7));
+  animation: hexPulse 3s ease-in-out infinite;
+}
+@keyframes hexPulse {
+  0%,100% { filter: drop-shadow(0 0 10px rgba(61,224,255,0.6)); }
+  50%     { filter: drop-shadow(0 0 24px rgba(61,224,255,0.9)); }
+}
+.brand-text-wrap { display: flex; flex-direction: column; }
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 800;
+  letter-spacing: 4px; color: var(--accent-blue);
+  text-shadow: 0 0 20px rgba(61,224,255,0.5);
+}
+.brand-tagline {
+  font-size: 11px; color: var(--text-secondary);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 700;
+  line-height: 1.3; margin-bottom: 20px;
+  color: var(--text-primary);
+  text-align: center;
+}
+.hero-headline span { color: var(--accent-blue); }
+
+.hero-desc {
+  font-size: 14px; color: var(--text-secondary);
+  text-align: center; max-width: 340px; line-height: 1.7;
+  margin-bottom: 48px;
+}
+
+/* Feature pills */
+.feature-pills {
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%; max-width: 340px;
+}
+.feature-pill {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 50px; padding: 12px 20px;
+  transition: var(--transition);
+}
+.feature-pill:hover { border-color: var(--border-lit); background: rgba(61,224,255,0.04); }
+.pill-icon { font-size: 18px; flex-shrink: 0; }
+.pill-text { font-size: 12.5px; color: var(--text-secondary); }
+.pill-text strong { color: var(--text-primary); font-weight: 500; }
+
+/* Animated scan line */
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+  opacity: 0.3; animation: scanDown 6s linear infinite;
+}
+@keyframes scanDown {
+  0%   { top: -2px; }
+  100% { top: calc(100% + 2px); }
+}
+
+/* ── RIGHT PANEL ─────────────────────────────── */
+.auth-right {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 60px 48px;
+  background: rgba(10,16,28,0.5);
+}
+
+.auth-card {
+  width: 100%; max-width: 420px;
+}
+
+.auth-card-header {
+  margin-bottom: 32px;
+}
+.auth-mode-tabs {
+  display: flex; gap: 4px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 50px; padding: 4px;
+  margin-bottom: 28px;
+}
+.auth-tab {
+  flex: 1; padding: 9px 20px;
+  border: none; background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; border-radius: 50px;
+  transition: all var(--transition);
+}
+.auth-tab.active {
+  background: linear-gradient(135deg, rgba(61,224,255,0.2), rgba(61,224,255,0.1));
+  color: var(--accent-blue);
+  box-shadow: var(--glow-blue);
+}
+.auth-heading {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 700;
+  letter-spacing: 1.5px; color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.auth-subheading {
+  font-size: 13px; color: var(--text-secondary);
+}
+
+/* Forms */
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.auth-form.hidden { display: none; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-size: 11px; color: var(--text-secondary);
+  letter-spacing: 0.5px; font-weight: 500;
+}
+.form-input {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px; color: var(--text-primary);
+  font-family: var(--font-body); font-size: 14px;
+  outline: none; width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(61,224,255,0.1);
+}
+.form-input::placeholder { color: var(--text-dim); }
+
+.form-input.error { border-color: var(--accent-red); }
+
+.auth-error {
+  background: rgba(255,77,109,0.08);
+  border: 1px solid rgba(255,77,109,0.3);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 12.5px; color: #ff8fa3;
+  display: none;
+}
+.auth-error.show { display: block; }
+
+.auth-submit {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, rgba(61,224,255,0.25), rgba(61,224,255,0.1));
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius);
+  color: var(--accent-blue);
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  cursor: pointer; transition: all var(--transition);
+  margin-top: 4px; position: relative; overflow: hidden;
+}
+.auth-submit::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(61,224,255,0.15), transparent);
+  opacity: 0; transition: opacity var(--transition);
+}
+.auth-submit:hover {
+  background: rgba(61,224,255,0.3);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-1px);
+}
+.auth-submit:hover::before { opacity: 1; }
+.auth-submit:active { transform: translateY(0); }
+.auth-submit:disabled {
+  opacity: 0.5; cursor: not-allowed; transform: none;
+}
+
+.auth-divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-dim); font-size: 11px;
+  margin: 4px 0;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border);
+}
+
+.auth-switch {
+  text-align: center; font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.auth-switch-link {
+  color: var(--accent-blue); cursor: pointer;
+  font-weight: 500; transition: color var(--transition);
+}
+.auth-switch-link:hover { color: #7aecff; }
+
+/* Loading spinner inside button */
+.spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(61,224,255,0.3);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+  display: none;
+}
+.loading .spinner { display: inline-block; }
+.loading .btn-text { display: none; }
+
+/* ── FOOTER ──────────────────────────────────── */
+.auth-footer {
+  margin-top: 32px; text-align: center;
+  font-size: 11px; color: var(--text-dim);
+}
+.auth-footer span { color: var(--accent-blue); opacity: 0.7; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 800px) {
+  .auth-wrap { grid-template-columns: 1fr; overflow-y: auto; }
+  .auth-left { display: none; }
+  .auth-right { min-height: 100vh; padding: 40px 24px; }
+  body { overflow: auto; }
+}
+  </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="auth-wrap">
+
+  <!-- ── LEFT BRANDING PANEL ── -->
+  <div class="auth-left">
+    <div class="scan-line"></div>
+
+    <div class="brand-wrap">
+      <div class="brand-hex">
+        <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 4L52 18V38L28 52L4 38V18L28 4Z" stroke="#3de0ff" stroke-width="1.5" fill="rgba(61,224,255,0.04)"/>
+          <circle cx="28" cy="28" r="7" fill="#3de0ff" opacity="0.9"/>
+          <path d="M28 12V20M28 36V44M12 28H20M36 28H44" stroke="#3de0ff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text-wrap">
+        <div class="brand-title">NexHome</div>
+        <div class="brand-tagline">Smart Home Platform</div>
+      </div>
+    </div>
+
+    <h1 class="hero-headline">Your Home,<br><span>Intelligently</span> Connected</h1>
+    <p class="hero-desc">
+      Control every device, monitor energy usage, automate routines,
+      and secure your home — all from one dashboard.
+    </p>
+
+    <div class="feature-pills">
+      <div class="feature-pill">
+        <span class="pill-icon">💡</span>
+        <div class="pill-text"><strong>Smart Device Control</strong> — Lights, fans, AC & appliances</div>
+      </div>
+      <div class="feature-pill">
+        <span class="pill-icon">⚡</span>
+        <div class="pill-text"><strong>Energy Analytics</strong> — Real-time power monitoring</div>
+      </div>
+      <div class="feature-pill">
+        <span class="pill-icon">🔐</span>
+        <div class="pill-text"><strong>Security Center</strong> — Camera feeds & smart alerts</div>
+      </div>
+      <div class="feature-pill">
+        <span class="pill-icon">📅</span>
+        <div class="pill-text"><strong>Automation</strong> — Time-based device schedules</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT AUTH PANEL ── -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- Tab switcher -->
+      <div class="auth-mode-tabs">
+        <button class="auth-tab active" id="tabLogin"    onclick="switchMode('login')">Sign In</button>
+        <button class="auth-tab"        id="tabRegister" onclick="switchMode('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginSection">
+        <div class="auth-card-header">
+          <h2 class="auth-heading">Welcome Back</h2>
+          <p class="auth-subheading">Sign in to access your dashboard</p>
+        </div>
+
+        <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+          <div class="auth-error" id="loginError"></div>
+
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="form-input" type="text" id="loginUsername"
+                   placeholder="Enter your username" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" type="password" id="loginPassword"
+                   placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="auth-submit" id="loginBtn">
+            <span class="spinner"></span>
+            <span class="btn-text">SIGN IN</span>
+          </button>
+
+          <div class="auth-divider">or</div>
+          <div class="auth-switch">
+            Don't have an account?
+            <span class="auth-switch-link" onclick="switchMode('register')">Create one</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerSection" style="display:none">
+        <div class="auth-card-header">
+          <h2 class="auth-heading">Create Account</h2>
+          <p class="auth-subheading">Set up your NexHome account</p>
+        </div>
+
+        <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+          <div class="auth-error" id="registerError"></div>
+
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input class="form-input" type="text" id="regName"
+                   placeholder="e.g. Alex or Family Admin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="form-input" type="text" id="regUsername"
+                   placeholder="Choose a username" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="regEmail"
+                   placeholder="your@email.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password <span style="color:var(--text-dim);font-size:10px">(min 6 chars)</span></label>
+            <input class="form-input" type="password" id="regPassword"
+                   placeholder="Create a strong password" autocomplete="new-password" required>
+          </div>
+
+          <button type="submit" class="auth-submit" id="registerBtn">
+            <span class="spinner"></span>
+            <span class="btn-text">CREATE ACCOUNT</span>
+          </button>
+
+          <div class="auth-divider">or</div>
+          <div class="auth-switch">
+            Already have an account?
+            <span class="auth-switch-link" onclick="switchMode('login')">Sign in</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        Protected by NexHome · <span>v2.0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── MODE SWITCH ──────────────────────────────── */
+function switchMode(mode) {
+  const isLogin = mode === 'login';
+  document.getElementById('loginSection').style.display    = isLogin ? '' : 'none';
+  document.getElementById('registerSection').style.display = isLogin ? 'none' : '';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  // Clear errors
+  document.getElementById('loginError').classList.remove('show');
+  document.getElementById('registerError').classList.remove('show');
+}
+
+/* ── SHOW ERROR ───────────────────────────────── */
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+/* ── SET LOADING ──────────────────────────────── */
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  btn.classList.toggle('loading', loading);
+  btn.disabled = loading;
+}
+
+/* ── LOGIN ────────────────────────────────────── */
+async function handleLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  document.getElementById('loginError').classList.remove('show');
+  if (!username || !password) { showError('loginError', 'Please fill in all fields.'); return; }
+
+  setLoading('loginBtn', true);
+  try {
+    const res  = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) { showError('loginError', data.error || 'Login failed.'); return; }
+    window.location.href = '/home';
+  } catch (err) {
+    showError('loginError', 'Connection error. Please try again.');
+  } finally {
+    setLoading('loginBtn', false);
+  }
+}
+
+/* ── REGISTER ─────────────────────────────────── */
+async function handleRegister(e) {
+  e.preventDefault();
+  const displayName = document.getElementById('regName').value.trim();
+  const username    = document.getElementById('regUsername').value.trim();
+  const email       = document.getElementById('regEmail').value.trim();
+  const password    = document.getElementById('regPassword').value;
+  document.getElementById('registerError').classList.remove('show');
+
+  if (!displayName || !username || !email || !password) {
+    showError('registerError', 'Please fill in all fields.'); return;
+  }
+  if (password.length < 6) {
+    showError('registerError', 'Password must be at least 6 characters.'); return;
+  }
+
+  setLoading('registerBtn', true);
+  try {
+    const res  = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ displayName, username, email, password }),
+    });
+    const data = await res.json();
+    if (!res.ok) { showError('registerError', data.error || 'Registration failed.'); return; }
+    window.location.href = '/home';
+  } catch (err) {
+    showError('registerError', 'Connection error. Please try again.');
+  } finally {
+    setLoading('registerBtn', false);
+  }
+}
+</script>
+</body>
+</html>

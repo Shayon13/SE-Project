@@ -1,0 +1,113 @@
+/* ============================================
+   NEXHOME — SCHEDULE CSS
+   ============================================ */
+
+.schedule-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---- SCHEDULE LIST ---- */
+.schedule-list-col {
+  min-height: 400px;
+}
+.add-sched-btn {
+  background: rgba(61,224,255,0.1);
+  border: 1px solid var(--accent-blue);
+  border-radius: 20px; padding: 4px 14px;
+  color: var(--accent-blue); font-size: 11px;
+  font-weight: 600; cursor: pointer;
+  transition: all var(--transition);
+}
+.add-sched-btn:hover { background: rgba(61,224,255,0.2); box-shadow: var(--glow-blue); }
+
+.schedule-list {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sched-item {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  transition: all var(--transition);
+  animation: cardIn 0.35s ease both;
+}
+.sched-item:hover { border-color: var(--border-lit); }
+.sched-time {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 700;
+  color: var(--accent-blue);
+  min-width: 70px;
+}
+.sched-info { flex: 1; }
+.sched-name { font-size: 13px; font-weight: 600; }
+.sched-detail { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.sched-days { display: flex; gap: 3px; margin-top: 5px; flex-wrap: wrap; }
+.sched-day-chip {
+  background: rgba(61,224,255,0.1); border: 1px solid rgba(61,224,255,0.2);
+  border-radius: 4px; padding: 1px 5px;
+  font-size: 9px; color: var(--accent-blue);
+  font-weight: 600; letter-spacing: 0.5px;
+}
+.sched-item-right {
+  display: flex; align-items: center; gap: 8px;
+}
+.sched-delete {
+  background: none; border: none;
+  color: var(--text-dim); cursor: pointer;
+  font-size: 13px; transition: color var(--transition);
+}
+.sched-delete:hover { color: var(--accent-red); }
+
+/* ---- SCHEDULE FORM ---- */
+.schedule-form-col { }
+.sched-form { display: flex; flex-direction: column; }
+
+.day-picker {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.day-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg-hover); border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all var(--transition);
+}
+.day-btn:hover { border-color: var(--border-lit); color: var(--text-primary); }
+.day-btn.active {
+  background: rgba(61,224,255,0.15);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.save-sched-btn {
+  background: linear-gradient(135deg, rgba(61,224,255,0.3), rgba(61,224,255,0.1));
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius);
+  padding: 12px;
+  color: var(--accent-blue);
+  font-family: var(--font-display);
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  cursor: pointer; transition: all var(--transition);
+  margin-top: 6px;
+}
+.save-sched-btn:hover {
+  background: rgba(61,224,255,0.25);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-1px);
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center; padding: 40px 20px;
+  color: var(--text-dim); font-size: 13px;
+}
+.empty-state .empty-icon { font-size: 36px; margin-bottom: 10px; }
+
+@media (max-width: 800px) {
+  .schedule-layout { grid-template-columns: 1fr; }
+}
